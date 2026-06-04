@@ -57,6 +57,16 @@ namespace Avalonia.Input.TextInput
         /// <summary>
         /// Display a keyboard for entering a search keyword.
         /// </summary>
-        Search
+        Search,
+
+        /// <summary>
+        /// Hint that the field expects a one-time code, e.g. an SMS OTP.
+        /// On iOS this enables Security Code AutoFill, surfacing a code from a
+        /// received SMS in the QuickType bar (maps to
+        /// <c>UITextContentType.OneTimeCode</c> with a numeric keypad).
+        /// Not available on all platforms; falls back to a suitable keyboard
+        /// when not supported.
+        /// </summary>
+        OneTimeCode
     }
 }

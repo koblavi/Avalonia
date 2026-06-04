@@ -32,6 +32,7 @@ partial class AvaloniaView
                     TextInputContentType.Name => UIKeyboardType.NamePhonePad,
                     TextInputContentType.Social => UIKeyboardType.Twitter,
                     TextInputContentType.Search => UIKeyboardType.WebSearch,
+                    TextInputContentType.OneTimeCode => UIKeyboardType.NumberPad,
                     _ => UIKeyboardType.Default
                 };
 
@@ -71,7 +72,15 @@ partial class AvaloniaView
                 UITextSpellCheckingType.No :
                 UITextSpellCheckingType.Yes;
 
-        [Export("textContentType")] public NSString TextContentType { get; set; } = new NSString("text/plain");
+        // Maps the requested content type to a UIKit textContentType. Only
+        // OneTimeCode is wired today — it's what enables Security Code
+        // AutoFill (the SMS code surfaced in the QuickType bar). Other
+        // fields keep the prior default. (UITextContentType members are
+        // NSString constants in the iOS binding.)
+        [Export("textContentType")] public NSString TextContentType =>
+            _view._options?.ContentType == TextInputContentType.OneTimeCode
+                ? UITextContentType.OneTimeCode
+                : new NSString("text/plain");
 
         [Export("smartQuotesType")]
         public UITextSmartQuotesType SmartQuotesType { get; set; } = UITextSmartQuotesType.Default;
